@@ -1,0 +1,1257 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دعوة عقد قران | مصري & آيـَة</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 Free CDN (أيقونات احترافية مجانية) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <style>
+    :root {
+      --bg-deep: #061814;
+      --bg-card: rgba(13, 41, 34, 0.78);
+      --bg-card-solid: #0c2620;
+      --gold: #d4af37;
+      --gold-light: #f3dc8d;
+      --gold-dark: #9c7a1c;
+      --ivory: #fbf8f1;
+      --muted: #b7c9c2;
+      --border-gold: rgba(212, 175, 55, 0.32);
+      --success: #10b981;
+      --danger: #ef4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-deep);
+      color: var(--ivory);
+      overflow-x: hidden;
+      line-height: 1.8;
+    }
+    body.gate-locked { overflow: hidden; height: 100vh; }
+
+    /* Background Canvas */
+    #particlesCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ================= ROYAL ENTRY GATE ================= */
+    #entryGate {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: auto;
+      transition: opacity 0.9s ease, visibility 0.9s ease;
+    }
+    #entryGate.opened {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .gate-panel {
+      position: absolute;
+      top: 0;
+      width: 50%;
+      height: 100%;
+      background: radial-gradient(circle at center, #0e332a 0%, #051410 100%);
+      transition: transform 1.25s cubic-bezier(0.77, 0, 0.175, 1);
+      z-index: 1;
+    }
+    .gate-left { left: 0; border-right: 1px solid var(--border-gold); }
+    .gate-right { right: 0; border-left: 1px solid var(--border-gold); }
+    #entryGate.opening .gate-left { transform: translateX(-100%); }
+    #entryGate.opening .gate-right { transform: translateX(100%); }
+
+    .gate-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 36px 28px;
+      max-width: 440px;
+      transition: transform 0.7s ease, opacity 0.6s ease;
+    }
+    #entryGate.opening .gate-content {
+      transform: scale(1.12);
+      opacity: 0;
+    }
+    .gate-seal {
+      width: 132px;
+      height: 132px;
+      margin: 0 auto 24px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, var(--gold-light), var(--gold) 60%, var(--gold-dark));
+      color: var(--bg-deep);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 0 0 8px rgba(212, 175, 55, 0.14), 0 0 45px rgba(212, 175, 55, 0.55);
+      animation: pulseGlow 2.6s infinite ease-in-out;
+      border: 2px solid #fff3c4;
+      user-select: none;
+      transition: transform 0.3s ease;
+    }
+    .gate-seal:hover { transform: scale(1.06); }
+    .gate-seal-letters {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 2.1rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .gate-seal small { font-size: 0.72rem; font-weight: 800; margin-top: 4px; letter-spacing: 0.5px; }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 0 8px rgba(212, 175, 55, 0.14), 0 0 35px rgba(212, 175, 55, 0.45); }
+      50% { box-shadow: 0 0 0 16px rgba(212, 175, 55, 0.06), 0 0 60px rgba(212, 175, 55, 0.8); }
+    }
+    .gate-subtitle {
+      font-family: 'Amiri', serif;
+      color: var(--gold-light);
+      font-size: 1.25rem;
+      margin-bottom: 6px;
+    }
+    .gate-title {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 2.6rem;
+      background: linear-gradient(135deg, #fff4cc, var(--gold), #fff4cc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 24px;
+    }
+    .btn-open-gate {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 36px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      font-family: 'Cairo', sans-serif;
+      color: var(--bg-deep);
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(212, 175, 55, 0.35);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .btn-open-gate:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(212, 175, 55, 0.55);
+    }
+
+    /* ================= MAIN LAYOUT ================= */
+    main { position: relative; z-index: 1; }
+    .container { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+    section { padding: 72px 0; }
+
+    .section-header { text-align: center; margin-bottom: 42px; }
+    .section-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 18px;
+      border-radius: 30px;
+      border: 1px solid var(--border-gold);
+      background: rgba(212, 175, 55, 0.08);
+      color: var(--gold-light);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.9rem, 4vw, 2.7rem);
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
+    .gold-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      color: var(--gold);
+      margin: 14px auto 0;
+      max-width: 240px;
+    }
+    .gold-divider::before, .gold-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    /* ================= HERO SECTION ================= */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 20px;
+      background: radial-gradient(ellipse at top, rgba(212, 175, 55, 0.12), transparent 60%);
+    }
+    .hero-frame {
+      width: 100%;
+      max-width: 820px;
+      padding: 52px 30px;
+      border-radius: 28px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+      position: relative;
+    }
+    .bismillah {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: clamp(1.5rem, 3.5vw, 2.1rem);
+      color: var(--gold-light);
+      margin-bottom: 14px;
+    }
+    .verse {
+      font-family: 'Amiri', serif;
+      font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+      color: var(--muted);
+      max-width: 650px;
+      margin: 0 auto 28px;
+      line-height: 2;
+    }
+    .invite-lead {
+      font-size: 1rem;
+      color: var(--gold);
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+    }
+    .couple-names {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: clamp(2.8rem, 7vw, 4.6rem);
+      line-height: 1.3;
+      margin: 8px 0 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .couple-names span {
+      background: linear-gradient(135deg, #fff6d6 0%, var(--gold) 50%, #f5df96 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .couple-heart {
+      font-size: clamp(1.6rem, 4vw, 2.3rem);
+      color: var(--gold);
+      animation: heartbeat 1.8s infinite;
+      -webkit-text-fill-color: var(--gold);
+    }
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.18); }
+      50% { transform: scale(1); }
+      75% { transform: scale(1.12); }
+    }
+    .hero-date-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 24px;
+      border-radius: 50px;
+      border: 1px solid var(--border-gold);
+      background: rgba(6, 24, 20, 0.65);
+      color: var(--ivory);
+      font-weight: 600;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .hero-date-pill i { color: var(--gold); }
+
+    /* Countdown */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(68px, 110px));
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+    .count-box {
+      background: rgba(6, 24, 20, 0.78);
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 16px 8px;
+    }
+    .count-num {
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      font-weight: 800;
+      color: var(--gold-light);
+      line-height: 1.1;
+    }
+    .count-label { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ================= BUTTONS ================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 26px;
+      border-radius: 50px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.96rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      color: var(--bg-deep);
+      box-shadow: 0 8px 24px rgba(212, 175, 55, 0.28);
+    }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(212, 175, 55, 0.45); }
+    .btn-outline {
+      background: transparent;
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+    }
+    .btn-outline:hover { background: rgba(212, 175, 55, 0.14); transform: translateY(-2px); }
+    .btn-whatsapp {
+      background: #25D366;
+      color: #062111;
+    }
+    .btn-whatsapp:hover { background: #1ebe5d; transform: translateY(-2px); }
+
+    /* ================= CARDS & DETAILS ================= */
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .glass-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 22px;
+      padding: 30px 24px;
+      backdrop-filter: blur(10px);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+    .glass-card:hover { transform: translateY(-4px); border-color: var(--gold); }
+    .detail-card { text-align: center; }
+    .icon-circle {
+      width: 62px;
+      height: 62px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid var(--border-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: var(--gold-light);
+    }
+    .detail-card h3 { color: var(--gold-light); font-size: 1.15rem; margin-bottom: 8px; }
+    .detail-card p { color: var(--muted); font-size: 0.96rem; }
+
+    .location-actions {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+
+    /* ================= TIMELINE ================= */
+    .timeline {
+      position: relative;
+      max-width: 720px;
+      margin: 0 auto;
+      padding-right: 34px;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      right: 11px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: linear-gradient(180deg, transparent, var(--gold), transparent);
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: 22px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 18px;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .timeline-dot {
+      position: absolute;
+      right: -31px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 0 5px rgba(212, 175, 55, 0.22);
+    }
+    .timeline-info { display: flex; align-items: center; gap: 14px; }
+    .timeline-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: rgba(212, 175, 55, 0.12);
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .timeline-info h4 { font-size: 1.08rem; color: var(--ivory); }
+    .timeline-info span { font-size: 0.86rem; color: var(--muted); }
+    .timeline-time {
+      padding: 6px 16px;
+      border-radius: 30px;
+      background: rgba(212, 175, 55, 0.14);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      font-weight: 700;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+
+    /* ================= FORMS (RSVP & WISHES) ================= */
+    .form-card { max-width: 680px; margin: 0 auto; }
+    .form-group { margin-bottom: 18px; }
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+      font-size: 0.94rem;
+    }
+    .form-control {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      background: rgba(6, 24, 20, 0.85);
+      color: var(--ivory);
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.96rem;
+      outline: none;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .form-control:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.18);
+    }
+    textarea.form-control { min-height: 105px; resize: vertical; }
+
+    .status-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .status-option input { display: none; }
+    .status-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 16px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border-gold);
+      background: rgba(6, 24, 20, 0.7);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.25s ease;
+    }
+    .status-card i { font-size: 1.4rem; color: var(--muted); }
+    .status-option input:checked + .status-card {
+      border-color: var(--gold);
+      background: rgba(212, 175, 55, 0.16);
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.2);
+    }
+    .status-option input:checked + .status-card i { color: var(--gold-light); }
+
+    .privacy-note {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .privacy-note i { color: var(--gold); }
+
+    .alert-box {
+      padding: 14px 18px;
+      border-radius: 12px;
+      margin-top: 16px;
+      font-size: 0.94rem;
+      display: none;
+      align-items: center;
+      gap: 10px;
+    }
+    .alert-success { background: rgba(16, 185, 129, 0.16); border: 1px solid var(--success); color: #a7f3d0; }
+    .alert-error { background: rgba(239, 68, 68, 0.16); border: 1px solid var(--danger); color: #fecaca; }
+
+    /* ================= WISHES WALL ================= */
+    .quick-wishes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .wish-chip {
+      padding: 6px 14px;
+      border-radius: 20px;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .wish-chip:hover { background: rgba(212, 175, 55, 0.24); }
+
+    .wishes-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 34px 0 18px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .wishes-count {
+      font-weight: 700;
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .wishes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 18px;
+    }
+    .wish-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 18px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      animation: fadeUp 0.5s ease;
+    }
+    .wish-text {
+      font-family: 'Amiri', serif;
+      font-size: 1.15rem;
+      color: var(--ivory);
+      line-height: 1.8;
+    }
+    .wish-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid rgba(212, 175, 55, 0.16);
+      padding-top: 12px;
+      font-size: 0.85rem;
+    }
+    .wish-author { color: var(--gold-light); font-weight: 700; display: flex; align-items: center; gap: 6px; }
+    .wish-date { color: var(--muted); font-size: 0.78rem; }
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+      border: 1px dashed var(--border-gold);
+      border-radius: 18px;
+    }
+
+    /* ================= REVEAL ANIMATION ================= */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ================= FOOTER ================= */
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      border-top: 1px solid var(--border-gold);
+      background: rgba(4, 17, 14, 0.9);
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    footer .footer-names {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: 1.8rem;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
+
+    @media (max-width: 600px) {
+      .countdown-grid { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+      .status-options { grid-template-columns: 1fr; }
+      .hero-frame { padding: 36px 18px; }
+    }
+  </style>
+</head>
+<body class="gate-locked">
+
+  <canvas id="particlesCanvas"></canvas>
+
+  <!-- ================= بوابة الدخول الملكية ================= -->
+  <div id="entryGate">
+    <div class="gate-panel gate-left"></div>
+    <div class="gate-panel gate-right"></div>
+    <div class="gate-content">
+      <div class="gate-seal" id="gateSealBtn" title="اضغط لفتح الدعوة">
+        <div class="gate-seal-letters">م &amp; آ</div>
+        <small>افتح الدعوة</small>
+      </div>
+      <div class="gate-subtitle">دعوة عقد قران</div>
+      <h1 class="gate-title">مصري &amp; آيـَة</h1>
+      <button type="button" class="btn-open-gate" id="openGateBtn">
+        <i class="fa-solid fa-envelope-open-text"></i>
+        <span>افتح الدعوة</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= المحتوى الرئيسي ================= -->
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-frame">
+        <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+        <p class="verse">
+          "وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً"
+        </p>
+
+        <div class="invite-lead">نتشرف بدعوتكم لحضور مراسم عقد قران</div>
+
+        <h1 class="couple-names">
+          <span>مصري</span>
+          <i class="fa-solid fa-heart couple-heart"></i>
+          <span>آيـَة</span>
+        </h1>
+
+        <div class="hero-date-pill">
+          <i class="fa-solid fa-calendar-days"></i>
+          <span>الثلاثاء، 08 ديسمبر 2026</span>
+          <span>|</span>
+          <i class="fa-solid fa-clock"></i>
+          <span>الساعة 3:00 مساءً</span>
+        </div>
+
+        <div class="countdown-grid" aria-label="العد التنازلي للحفل">
+          <div class="count-box"><div class="count-num" id="cdDays">00</div><div class="count-label">يوم</div></div>
+          <div class="count-box"><div class="count-num" id="cdHours">00</div><div class="count-label">ساعة</div></div>
+          <div class="count-box"><div class="count-num" id="cdMinutes">00</div><div class="count-label">دقيقة</div></div>
+          <div class="count-box"><div class="count-num" id="cdSeconds">00</div><div class="count-label">ثانية</div></div>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#rsvpSection" class="btn btn-gold">
+            <i class="fa-solid fa-clipboard-check"></i>
+            <span>تأكيد الحضور</span>
+          </a>
+          <a href="#wishesSection" class="btn btn-outline">
+            <i class="fa-solid fa-feather-pointed"></i>
+            <span>اترك تهنئة للعروسين</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- تفاصيل الموعد والمكان -->
+    <section id="detailsSection" class="reveal">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge"><i class="fa-solid fa-mosque"></i> تفاصيل المناسبة</div>
+          <h2 class="section-title">الموعد والمكان</h2>
+          <div class="gold-divider"><i class="fa-solid fa-star"></i></div>
+        </div>
+
+        <div class="details-grid">
+          <div class="glass-card detail-card">
+            <div class="icon-circle"><i class="fa-solid fa-calendar-check"></i></div>
+            <h3>التاريخ</h3>
+            <p>الثلاثاء، 08 ديسمبر 2026</p>
+          </div>
+
+          <div class="glass-card detail-card">
+            <div class="icon-circle"><i class="fa-solid fa-clock"></i></div>
+            <h3>الموعد</h3>
+            <p>الساعة 3:00 مساءً بتوقيت مصر</p>
+          </div>
+
+          <div class="glass-card detail-card">
+            <div class="icon-circle"><i class="fa-solid fa-location-dot"></i></div>
+            <h3>المكان</h3>
+            <p>مسجد مصعب بن عمير - أمام مديرية الأمن<br>حي شرق، سوهاج</p>
+          </div>
+        </div>
+
+        <div class="location-actions">
+          <a id="mapsLinkBtn" href="#" target="_blank" rel="noopener" class="btn btn-gold">
+            <i class="fa-solid fa-map-location-dot"></i>
+            <span>فتح الموقع على خرائط جوجل</span>
+          </a>
+          <button type="button" id="addToCalendarBtn" class="btn btn-outline">
+            <i class="fa-solid fa-calendar-plus"></i>
+            <span>إضافة الموعد للتقويم</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- برنامج الحفل -->
+    <section id="scheduleSection" class="reveal">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge"><i class="fa-solid fa-hourglass-half"></i> فقرات اليوم</div>
+          <h2 class="section-title">برنامج عقد القران</h2>
+          <div class="gold-divider"><i class="fa-solid fa-star"></i></div>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-info">
+              <div class="timeline-icon"><i class="fa-solid fa-handshake"></i></div>
+              <div>
+                <h4>استقبال الأحبة</h4>
+                <span>الترحيب بالأهل والأصدقاء في رحاب المسجد</span>
+              </div>
+            </div>
+            <div class="timeline-time"><i class="fa-regular fa-clock"></i> 3:00 مساءً</div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-info">
+              <div class="timeline-icon"><i class="fa-solid fa-mosque"></i></div>
+              <div>
+                <h4>مراسم عقد القران</h4>
+                <span>إشهار العقد والدعاء بالبركة والتوفيق</span>
+              </div>
+            </div>
+            <div class="timeline-time"><i class="fa-regular fa-clock"></i> 3:35 مساءً</div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-info">
+              <div class="timeline-icon"><i class="fa-solid fa-camera-retro"></i></div>
+              <div>
+                <h4>جلسة التصوير والتهاني</h4>
+                <span>توثيق اللحظات السعيدة وتلقي التهاني</span>
+              </div>
+            </div>
+            <div class="timeline-time"><i class="fa-regular fa-clock"></i> 4:15 مساءً</div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <div class="timeline-info">
+              <div class="timeline-icon"><i class="fa-solid fa-mug-hot"></i></div>
+              <div>
+                <h4>ضيافة وحلويات</h4>
+                <span>توزيع الحلويات والضيافة على الحضور الكرام</span>
+              </div>
+            </div>
+            <div class="timeline-time"><i class="fa-regular fa-clock"></i> 4:30 مساءً</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- نموذج تأكيد الحضور والاعتذار -->
+    <section id="rsvpSection" class="reveal">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge"><i class="fa-solid fa-envelope-circle-check"></i> يسعدنا تشريفكم</div>
+          <h2 class="section-title">تأكيد الحضور</h2>
+          <div class="gold-divider"><i class="fa-solid fa-star"></i></div>
+        </div>
+
+        <div class="glass-card form-card">
+          <form id="rsvpForm">
+            <div class="form-group">
+              <label for="guestName"><i class="fa-solid fa-user"></i> الاسم بالكامل *</label>
+              <input type="text" id="guestName" class="form-control" placeholder="اكتب اسمك الكريم..." required maxlength="100" />
+            </div>
+
+            <div class="form-group">
+              <label for="phoneNumber"><i class="fa-solid fa-phone"></i> رقم الهاتف (اختياري)</label>
+              <input type="tel" id="phoneNumber" class="form-control" placeholder="مثال: 010xxxxxxxx" maxlength="25" dir="ltr" style="text-align:right;" />
+              <div class="privacy-note">
+                <i class="fa-solid fa-lock"></i>
+                <span>بيانات تأكيد الحضور ورقم الهاتف سرية وتصل للعروسين فقط ولا تظهر للزوار.</span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label><i class="fa-solid fa-check-double"></i> حالة الحضور *</label>
+              <div class="status-options">
+                <label class="status-option">
+                  <input type="radio" name="attendanceStatus" value="1" checked />
+                  <div class="status-card">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <strong>أتشرف بالحضور بإذن الله</strong>
+                  </div>
+                </label>
+                <label class="status-option">
+                  <input type="radio" name="attendanceStatus" value="2" />
+                  <div class="status-card">
+                    <i class="fa-solid fa-circle-xmark"></i>
+                    <strong>أعتذر لظروف خاصة</strong>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group" id="guestsCountGroup">
+              <label for="guestsCount"><i class="fa-solid fa-users"></i> عدد الأفراد الحاضرين</label>
+              <input type="number" id="guestsCount" class="form-control" min="1" max="20" value="1" />
+            </div>
+
+            <div class="form-group">
+              <label for="privateNote"><i class="fa-solid fa-comment-dots"></i> ملاحظة خاصة للعروسين (اختياري)</label>
+              <textarea id="privateNote" class="form-control" placeholder="أي ملاحظة أو سبب اعتذار يصل للعروسين فقط..." maxlength="500"></textarea>
+            </div>
+
+            <div style="display:flex; gap:12px; flex-wrap:wrap;">
+              <button type="submit" class="btn btn-gold" id="rsvpSubmitBtn" style="flex:1;">
+                <i class="fa-solid fa-paper-plane"></i>
+                <span>إرسال الرد</span>
+              </button>
+              <a id="whatsappDirectBtn" href="#" target="_blank" rel="noopener" class="btn btn-whatsapp" style="display:none;">
+                <i class="fa-brands fa-whatsapp"></i>
+                <span>إرسال نسخة عبر واتساب</span>
+              </a>
+            </div>
+
+            <div id="rsvpAlert" class="alert-box"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- دفتر التهاني الحقيقي -->
+    <section id="wishesSection" class="reveal">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-badge"><i class="fa-solid fa-heart-circle-plus"></i> كلمات من القلب</div>
+          <h2 class="section-title">دفتر التهاني والدعوات</h2>
+          <div class="gold-divider"><i class="fa-solid fa-star"></i></div>
+        </div>
+
+        <div class="glass-card form-card">
+          <form id="wishForm">
+            <div class="form-group">
+              <label for="senderName"><i class="fa-solid fa-signature"></i> اسمك *</label>
+              <input type="text" id="senderName" class="form-control" placeholder="اكتب اسمك ليظهر مع التهنئة..." required maxlength="100" />
+            </div>
+
+            <div class="form-group">
+              <label><i class="fa-solid fa-wand-magic-sparkles"></i> عبارات جاهزة (اضغط للإضافة)</label>
+              <div class="quick-wishes">
+                <button type="button" class="wish-chip" data-text="بارك الله لكما وبارك عليكما وجمع بينكما في خير">بارك الله لكما وبارك عليكما...</button>
+                <button type="button" class="wish-chip" data-text="ألف مبروك لـ مصري وآية، ربنا يتمم لكما على خير ويسعد قلوبكما">ألف مبروك وربنا يتمم على خير</button>
+                <button type="button" class="wish-chip" data-text="اللهم ألف بين قلوبهما وارزقهما المودة والرحمة والذرية الصالحة">اللهم ألف بين قلوبهما...</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="wishMessage"><i class="fa-solid fa-pen-nib"></i> التهنئة أو الدعوة *</label>
+              <textarea id="wishMessage" class="form-control" placeholder="اكتب أجمل دعواتك لـ مصري وآيـَة..." required maxlength="600"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-gold" id="wishSubmitBtn" style="width:100%;">
+              <i class="fa-solid fa-paper-plane"></i>
+              <span>نشر التهنئة</span>
+            </button>
+
+            <div id="wishAlert" class="alert-box"></div>
+          </form>
+        </div>
+
+        <div class="wishes-toolbar">
+          <div class="wishes-count">
+            <i class="fa-solid fa-comments"></i>
+            <span>التهاني المنشورة (<span id="wishesTotalCount">0</span>)</span>
+          </div>
+          <button type="button" class="btn btn-outline" id="refreshWishesBtn" style="padding:8px 18px; font-size:0.86rem;">
+            <i class="fa-solid fa-rotate"></i>
+            <span>تحديث التهاني</span>
+          </button>
+        </div>
+
+        <div id="wishesGrid" class="wishes-grid">
+          <div class="empty-state">
+            <i class="fa-solid fa-spinner fa-spin" style="font-size:1.6rem; color:var(--gold); margin-bottom:10px;"></i>
+            <p>جاري تحميل التهاني...</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-names">مصري &amp; آيـَة</div>
+    <p>بكم تكتمل فرحتنا — الثلاثاء 08 ديسمبر 2026 | مسجد مصعب بن عمير، سوهاج</p>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // ⚠️ [إعدادات مهمة — يجب مراجعتها وتغييرها بعد الـ Publish]
+    // =========================================================================
+    const CONFIG = {
+      // ⚠️ [تغيير بعد الـ Publish]: استبدل رابط الـ localhost بدومين الـ Back-End الفعلي بعد الرفع
+      // مثال بعد الرفع: "https://api.masry-aya.com/api/public"
+      API_BASE_URL: "http://aya-masri.runasp.net/api/public",
+
+      // ⚠️ [تغيير بعد الـ Publish]: تأكد من رقم الواتساب بصيغة دولية بدون علامة +
+      WHATSAPP_NUMBER: "201096761048",
+
+      // ⚠️ [تغيير بعد الـ Publish]: يمكنك وضع رابط Google Maps الدقيق للمسجد إن أردت
+      GOOGLE_MAPS_URL: "https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B3%D8%AC%D8%AF+%D9%85%D8%B5%D8%B9%D8%A8+%D8%A8%D9%86+%D8%B9%D9%85%D9%8A%D8%B1+%D8%A3%D9%85%D8%A7%D9%85+%D9%85%D8%AF%D9%8A%D8%B1%D9%8A%D8%A9+%D8%A7%D9%84%D8%A3%D9%85%D9%86+%D8%AD%D9%8A+%D8%B4%D8%B1%D9%82+%D8%B3%D9%88%D9%87%D8%A7%D8%AC",
+
+      // موعد الحفل بتوقيت مصر (UTC+2)
+      EVENT_ISO_DATE: "2026-12-08T15:00:00+02:00",
+      EVENT_TITLE: "عقد قران مصري & آيـَة",
+      EVENT_LOCATION: "مسجد مصعب بن عمير - أمام مديرية الأمن، حي شرق، سوهاج"
+    };
+
+    // ================= 1. بوابة الدخول =================
+    const entryGate = document.getElementById("entryGate");
+    function openInvitationGate() {
+      if (entryGate.classList.contains("opening")) return;
+      entryGate.classList.add("opening");
+      document.body.classList.remove("gate-locked");
+      spawnGoldBurst(36);
+      setTimeout(() => entryGate.classList.add("opened"), 1150);
+    }
+    document.getElementById("openGateBtn").addEventListener("click", openInvitationGate);
+    document.getElementById("gateSealBtn").addEventListener("click", openInvitationGate);
+
+    // ================= 2. العد التنازلي =================
+    const targetTime = new Date(CONFIG.EVENT_ISO_DATE).getTime();
+    function updateCountdown() {
+      const diff = Math.max(0, targetTime - Date.now());
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("cdDays").textContent = String(days).padStart(2, "0");
+      document.getElementById("cdHours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("cdMinutes").textContent = String(minutes).padStart(2, "0");
+      document.getElementById("cdSeconds").textContent = String(seconds).padStart(2, "0");
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // ================= 3. الخريطة وملف التقويم (.ics) =================
+    document.getElementById("mapsLinkBtn").href = CONFIG.GOOGLE_MAPS_URL;
+    document.getElementById("addToCalendarBtn").addEventListener("click", () => {
+      const icsContent = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//MasryAya//NikahInvitation//AR",
+        "BEGIN:VEVENT",
+        "DTSTART:20261208T130000Z", // 3:00 PM Egypt (UTC+2)
+        "DTEND:20261208T153000Z",   // 5:30 PM Egypt (UTC+2)
+        `SUMMARY:${CONFIG.EVENT_TITLE}`,
+        `LOCATION:${CONFIG.EVENT_LOCATION}`,
+        "DESCRIPTION:نتشرف بدعوتكم لحضور مراسم عقد قران مصري & آيـَة",
+        "END:VEVENT",
+        "END:VCALENDAR"
+      ].join("\r\n");
+
+      const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = "nikah-masry-aya.ics";
+      link.click();
+    });
+
+    // ================= 4. نموذج تأكيد الحضور والاعتذار (RSVP -> API) =================
+    const rsvpForm = document.getElementById("rsvpForm");
+    const guestsCountGroup = document.getElementById("guestsCountGroup");
+    const rsvpAlert = document.getElementById("rsvpAlert");
+    const whatsappDirectBtn = document.getElementById("whatsappDirectBtn");
+
+    document.querySelectorAll('input[name="attendanceStatus"]').forEach(radio => {
+      radio.addEventListener("change", (e) => {
+        const isAttending = e.target.value === "1";
+        guestsCountGroup.style.display = isAttending ? "block" : "none";
+      });
+    });
+
+    rsvpForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const submitBtn = document.getElementById("rsvpSubmitBtn");
+      const guestName = document.getElementById("guestName").value.trim();
+      const phoneNumber = document.getElementById("phoneNumber").value.trim();
+      const status = Number(document.querySelector('input[name="attendanceStatus"]:checked').value);
+      const guestsCount = status === 1 ? Number(document.getElementById("guestsCount").value || 1) : 0;
+      const privateNote = document.getElementById("privateNote").value.trim();
+
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>جاري الإرسال...</span>';
+      rsvpAlert.style.display = "none";
+
+      try {
+        const res = await fetch(`${CONFIG.API_BASE_URL}/rsvp`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            guestName,
+            phoneNumber: phoneNumber || null,
+            status,
+            guestsCount,
+            privateNote: privateNote || null
+          })
+        });
+
+        if (!res.ok) throw new Error("API Error");
+
+        showAlert(rsvpAlert, true, status === 1
+          ? "تم تسجيل تأكيد حضورك بنجاح! يسعدنا تشريفك."
+          : "تم تسجيل اعتذارك بنجاح، شكراً لمشاعرك الطيبة.");
+
+        spawnGoldBurst(30);
+
+        // تجهيز زر الواتساب الاختياري
+        const statusText = status === 1 ? `تأكيد حضور (${guestsCount} أفراد)` : "اعتذار عن الحضور مع خالص التهاني";
+        const waMsg = `السلام عليكم، معكم ${guestName}\nبخصوص دعوة عقد قران مصري & آيـَة:\nالحالة: ${statusText}` +
+                      (privateNote ? `\nملاحظة: ${privateNote}` : "");
+        whatsappDirectBtn.href = `https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${encodeURIComponent(waMsg)}`;
+        whatsappDirectBtn.style.display = "inline-flex";
+
+        rsvpForm.reset();
+        guestsCountGroup.style.display = "block";
+      } catch (err) {
+        showAlert(rsvpAlert, false, "تعذر الاتصال بالخادم حالياً. تأكد من تشغيل الـ Back-End أو حاول مرة أخرى.");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> <span>إرسال الرد</span>';
+      }
+    });
+
+    // ================= 5. دفتر التهاني الحقيقي (Wishes -> API) =================
+    const wishesGrid = document.getElementById("wishesGrid");
+    const wishesTotalCount = document.getElementById("wishesTotalCount");
+    const wishForm = document.getElementById("wishForm");
+    const wishAlert = document.getElementById("wishAlert");
+
+    document.querySelectorAll(".wish-chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        document.getElementById("wishMessage").value = chip.dataset.text;
+      });
+    });
+
+    async function loadWishes() {
+      try {
+        const res = await fetch(`${CONFIG.API_BASE_URL}/wishes`);
+        if (!res.ok) throw new Error("Failed to load wishes");
+        const wishes = await res.json();
+
+        wishesTotalCount.textContent = wishes.length;
+        if (!wishes.length) {
+          wishesGrid.innerHTML = `
+            <div class="empty-state">
+              <i class="fa-regular fa-heart" style="font-size:1.8rem; color:var(--gold); margin-bottom:8px;"></i>
+              <p>كن أول من يكتب تهنئة لـ مصري وآيـَة!</p>
+            </div>`;
+          return;
+        }
+
+        wishesGrid.innerHTML = wishes.map(w => `
+          <article class="wish-card">
+            <p class="wish-text">"${escapeHtml(w.message)}"</p>
+            <div class="wish-footer">
+              <span class="wish-author"><i class="fa-solid fa-user-pen"></i> ${escapeHtml(w.senderName)}</span>
+              <span class="wish-date">${formatDate(w.createdAt)}</span>
+            </div>
+          </article>
+        `).join("");
+      } catch (err) {
+        wishesGrid.innerHTML = `
+          <div class="empty-state">
+            <i class="fa-solid fa-triangle-exclamation" style="font-size:1.6rem; color:var(--gold); margin-bottom:8px;"></i>
+            <p>تعذر تحميل التهاني من الخادم. تأكد من تشغيل الـ API.</p>
+          </div>`;
+      }
+    }
+
+    wishForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("wishSubmitBtn");
+      const senderName = document.getElementById("senderName").value.trim();
+      const message = document.getElementById("wishMessage").value.trim();
+
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>جاري النشر...</span>';
+      wishAlert.style.display = "none";
+
+      try {
+        const res = await fetch(`${CONFIG.API_BASE_URL}/wishes`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ senderName, message })
+        });
+        if (!res.ok) throw new Error("API Error");
+
+        showAlert(wishAlert, true, "شكراً لك! تم نشر تهنئتك بنجاح.");
+        wishForm.reset();
+        spawnGoldBurst(22);
+        await loadWishes();
+      } catch (err) {
+        showAlert(wishAlert, false, "تعذر نشر التهنئة حالياً. تأكد من اتصال الخادم.");
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> <span>نشر التهنئة</span>';
+      }
+    });
+
+    document.getElementById("refreshWishesBtn").addEventListener("click", loadWishes);
+    loadWishes();
+
+    // ================= 6. أدوات مساعدة وتأثيرات بصرية =================
+    function showAlert(el, isSuccess, msg) {
+      el.className = `alert-box ${isSuccess ? "alert-success" : "alert-error"}`;
+      el.innerHTML = `<i class="fa-solid ${isSuccess ? "fa-circle-check" : "fa-circle-exclamation"}"></i> <span>${msg}</span>`;
+      el.style.display = "flex";
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;" }[m]));
+    }
+
+    function formatDate(iso) {
+      try {
+        return new Date(iso).toLocaleDateString("ar-EG", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+      } catch { return ""; }
+    }
+
+    // Scroll Reveal
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add("visible");
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(sec => observer.observe(sec));
+
+    // Floating Gold Particles + Confetti Burst
+    const canvas = document.getElementById("particlesCanvas");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+    let bursts = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    for (let i = 0; i < 42; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2.2 + 0.8,
+        dy: -(Math.random() * 0.35 + 0.12),
+        dx: (Math.random() - 0.5) * 0.25,
+        alpha: Math.random() * 0.5 + 0.2
+      });
+    }
+
+    function spawnGoldBurst(count) {
+      const cx = canvas.width / 2;
+      const cy = canvas.height / 2;
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 6 + 2;
+        bursts.push({
+          x: cx, y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 2,
+          size: Math.random() * 5 + 3,
+          life: 1,
+          color: Math.random() > 0.4 ? "#d4af37" : "#f3dc8d"
+        });
+      }
+    }
+
+    function animateCanvas() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      particles.forEach(p => {
+        p.x += p.dx;
+        p.y += p.dy;
+        if (p.y < -5) p.y = canvas.height + 5;
+        if (p.x < -5) p.x = canvas.width + 5;
+        if (p.x > canvas.width + 5) p.x = -5;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(212, 175, 55, ${p.alpha})`;
+        ctx.fill();
+      });
+
+      bursts = bursts.filter(b => b.life > 0.02);
+      bursts.forEach(b => {
+        b.x += b.vx;
+        b.y += b.vy;
+        b.vy += 0.12;
+        b.life -= 0.018;
+        ctx.globalAlpha = b.life;
+        ctx.fillStyle = b.color;
+        ctx.fillRect(b.x, b.y, b.size, b.size * 0.6);
+        ctx.globalAlpha = 1;
+      });
+
+      requestAnimationFrame(animateCanvas);
+    }
+    animateCanvas();
+  </script>
+</body>
+</html>
